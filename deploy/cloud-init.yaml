@@ -1,0 +1,37 @@
+#cloud-config
+# Paste into Azure Portal → VM → Advanced → Custom data
+# when creating an Ubuntu VM (equivalent to EC2 user-data).
+
+package_update: true
+packages:
+  - nginx
+  - curl
+  - ca-certificates
+  - gnupg
+  - git
+
+runcmd:
+  - curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
+  - apt-get install -y nodejs
+  - npm install -g pm2
+  - mkdir -p /home/azureuser/ai-hackday-demo
+  - chown -R azureuser:azureuser /home/azureuser/ai-hackday-demo
+  - |
+    cat >/etc/nginx/sites-available/ai-hackday-demo <<'EOF'
+    server {
+        listen 80;
+        server_name _;
+        location / {
+            proxy_pass http://127.0.0.1:3000;
+            proxy_http_version 1.1;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+        }
+    }
+    EOF
+  - ln -sfn /etc/nginx/sites-available/ai-hackday-demo /etc/nginx/sites-enabled/ai-hackday-demo
+  - rm -f /etc/nginx/sites-enabled/default
+  - systemctl enable nginx
+  - systemctl restart nginx
