@@ -47,6 +47,45 @@ const DEFAULT_INNER_SUBURBS = [
   "Auchenflower",
 ];
 
+/** Used when API + /data/suburbs.json are unavailable (e.g. odd static hosts). */
+const FALLBACK_SUBURBS = [
+  "Annerley",
+  "Ascot",
+  "Ashgrove",
+  "Auchenflower",
+  "Bardon",
+  "Bowen Hills",
+  "Bulimba",
+  "Camp Hill",
+  "Cannon Hill",
+  "Clayfield",
+  "Coorparoo",
+  "East Brisbane",
+  "Fortitude Valley",
+  "Greenslopes",
+  "Hamilton",
+  "Hawthorne",
+  "Highgate Hill",
+  "Kangaroo Point",
+  "Kelvin Grove",
+  "Milton",
+  "Morningside",
+  "New Farm",
+  "Newstead",
+  "Norman Park",
+  "Paddington",
+  "Red Hill",
+  "South Brisbane",
+  "Spring Hill",
+  "St Lucia",
+  "Taringa",
+  "Teneriffe",
+  "Toowong",
+  "West End",
+  "Woolloongabba",
+  "Wynnum",
+];
+
 /** @type {string[]} */
 let allSuburbs = [];
 /** @type {string[]} */
@@ -411,15 +450,42 @@ function renderDeals(payload) {
   });
 }
 
-async function loadMeta() {
-  const res = await fetch("/api/meta");
-  if (!res.ok) throw new Error("Could not load suburbs");
-  const data = await res.json();
-  renderSuburbs(data.suburbs ?? []);
+async function fetchJson(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
+function applyMetaPayload(data) {
+  const suburbs = Array.isArray(data.suburbs) ? data.suburbs : [];
+  renderSuburbs(suburbs.length ? suburbs : DEFAULT_INNER_SUBURBS);
   if (Array.isArray(data.innerSuburbs) && data.innerSuburbs.length) {
     innerSuburbs = data.innerSuburbs.filter((s) => typeof s === "string");
   }
-  lastRefreshedEl.textContent = formatRefreshed(data.lastRefreshedAt);
+  if (data.lastRefreshedAt) {
+    lastRefreshedEl.textContent = formatRefreshed(data.lastRefreshedAt);
+  }
+}
+
+async function loadMeta() {
+  // Prefer live API; on Cloudflare static hosting /api/* often 404s.
+  try {
+    applyMetaPayload(await fetchJson("/api/meta"));
+    return;
+  } catch {
+    // fall through
+  }
+
+  try {
+    applyMetaPayload(await fetchJson("/data/suburbs.json"));
+    lastRefreshedEl.textContent = "Suburb catalog (static)";
+    return;
+  } catch {
+    // fall through
+  }
+
+  renderSuburbs(FALLBACK_SUBURBS);
+  lastRefreshedEl.textContent = "Suburb catalog (built-in)";
 }
 
 async function loadDeals() {

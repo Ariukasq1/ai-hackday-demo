@@ -35,6 +35,10 @@ Agent rules / bug-catching checklist: [AGENTS.md](AGENTS.md)
 - Both sites may return **403** (bot protection). On failure the UI keeps the cache and shows why
 - Optional env: `DOMAIN_SEARCH_URL`, `REA_SEARCH_URL`
 
+## Cloudflare Pages note
+
+If you host only `public/` on Cloudflare Pages, **Express `/api/*` will not run**. The UI falls back to [`public/data/suburbs.json`](public/data/suburbs.json) so suburb chips still appear. Deals still need a Node API (Azure VM or a Worker). Set the Pages **Root directory** to `public`.
+
 ## Azure VM deploy
 
 ### Ports (NSG)
