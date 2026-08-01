@@ -35,9 +35,18 @@ Agent rules / bug-catching checklist: [AGENTS.md](AGENTS.md)
 - Both sites may return **403** (bot protection). On failure the UI keeps the cache and shows why
 - Optional env: `DOMAIN_SEARCH_URL`, `REA_SEARCH_URL`
 
-## Cloudflare Pages note
+## Cloudflare Workers deploy
 
-If you host only `public/` on Cloudflare Pages, **Express `/api/*` will not run**. The UI falls back to [`public/data/suburbs.json`](public/data/suburbs.json) so suburb chips still appear. Deals still need a Node API (Azure VM or a Worker). Set the Pages **Root directory** to `public`.
+`/api/*` must be handled by a Worker (static Pages alone returns **404** for meta/deals).
+
+```bash
+npm install
+npm run deploy:cf
+```
+
+This syncs `data/*.json` → `public/data/` and deploys [`src/worker.ts`](src/worker.ts) + [`public/`](public/) via Wrangler. Local CF preview: `npm run dev:cf`.
+
+If API is still missing, the UI falls back to `/data/listings.json` + client ranking.
 
 ## Azure VM deploy
 

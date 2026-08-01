@@ -10,7 +10,10 @@
     "test": "tsx --test test/**/*.test.ts",
     "start": "node dist/index.js",
     "start:pm2": "pm2 start ecosystem.config.cjs",
-    "reload:pm2": "pm2 reload ecosystem.config.cjs --update-env"
+    "reload:pm2": "pm2 reload ecosystem.config.cjs --update-env",
+    "sync:public-data": "cp data/listings.json public/data/listings.json && cp data/meta.json public/data/meta.json",
+    "deploy:cf": "npm run sync:public-data && wrangler deploy",
+    "dev:cf": "npm run sync:public-data && wrangler dev"
   },
   "keywords": [],
   "license": "MIT",
@@ -21,6 +24,7 @@
     "@types/express": "^5.0.6",
     "@types/node": "^26.1.2",
     "tsx": "^4.23.1",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "wrangler": "^4.28.0"
   }
 }

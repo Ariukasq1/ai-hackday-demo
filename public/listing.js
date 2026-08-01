@@ -25,14 +25,27 @@ async function load() {
   }
 
   try {
-    const res = await fetch(`/api/listings/${encodeURIComponent(id)}`);
-    if (res.status === 404) {
-      statusEl.textContent = "Listing not found.";
-      return;
+    let listing = null;
+    try {
+      const res = await fetch(`/api/listings/${encodeURIComponent(id)}`);
+      if (res.ok) {
+        const data = await res.json();
+        listing = data.listing;
+      } else {
+        throw new Error("api");
+      }
+    } catch {
+      const listings = await fetch("/data/listings.json").then((r) => {
+        if (!r.ok) throw new Error("Failed to load listing");
+        return r.json();
+      });
+      listing = listings.find((item) => item.id === id) ?? null;
+      if (!listing) {
+        statusEl.textContent = "Listing not found.";
+        return;
+      }
     }
-    if (!res.ok) throw new Error("Failed to load listing");
-    const data = await res.json();
-    const listing = data.listing;
+
     document.title = `${listing.title} · RentLens`;
 
     detail.hidden = false;

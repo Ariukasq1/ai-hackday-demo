@@ -1,3 +1,5 @@
+import { buildDealsFromListings } from "./dealEngine.js";
+
 const maxRent = document.getElementById("maxRent");
 const maxRentOut = document.getElementById("maxRentOut");
 const minBeds = document.getElementById("minBeds");
@@ -492,11 +494,20 @@ async function loadDeals() {
   setStatus("Loading deals…");
   applyBtn.disabled = true;
   try {
-    const res = await fetch(`/api/deals/today?${queryString()}`);
-    if (!res.ok) throw new Error("Failed to load deals");
-    const data = await res.json();
+    try {
+      const data = await fetchJson(`/api/deals/today?${queryString()}`);
+      renderDeals(data);
+      setStatus("");
+      return;
+    } catch {
+      // Cloudflare static / old worker without API
+    }
+
+    const listings = await fetchJson("/data/listings.json");
+    const params = Object.fromEntries(new URLSearchParams(queryString()));
+    const data = buildDealsFromListings(listings, params);
     renderDeals(data);
-    setStatus("");
+    setStatus("Showing seed deals (static)");
   } catch (err) {
     setStatus(err instanceof Error ? err.message : "Something went wrong");
   } finally {
