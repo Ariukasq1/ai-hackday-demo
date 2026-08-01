@@ -1,6 +1,7 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import type { Listing, ListingFilters, PropertyType } from "./types.js";
+import { BRISBANE_SUBURBS } from "./suburbs.js";
 
 const DATA_PATH = path.join(process.cwd(), "data", "listings.json");
 const META_PATH = path.join(process.cwd(), "data", "meta.json");
@@ -64,45 +65,73 @@ export function filterListings(
       if (listing.propertyType !== filters.propertyType) return false;
     }
 
+    if (
+      filters.minParking !== undefined &&
+      listing.parking < filters.minParking
+    ) {
+      return false;
+    }
+
+    if (filters.visitorParking && !listing.visitorParking) return false;
+
+    if (filters.furnished && !listing.furnished) return false;
+
     return true;
   });
 }
 
-export function parseFilters(query: Record<string, unknown>): ListingFilters {
-  const maxRentRaw = query.maxRent;
-  const minBedsRaw = query.minBeds;
-  const suburbsRaw = query.suburbs;
-  const propertyTypeRaw = query.propertyType;
+function parseBoolFlag(raw: unknown): boolean | undefined {
+  if (raw === undefined || raw === null || String(raw).trim() === "") {
+    return undefined;
+  }
+  const s = String(raw).trim().toLowerCase();
+  if (["1", "true", "yes", "on"].includes(s)) return true;
+  return undefined;
+}
 
+function parseNumberParam(raw: unknown): number | undefined {
+  if (raw === undefined || raw === null || String(raw).trim() === "") {
+    return undefined;
+  }
+  const n = Number(raw);
+  return Number.isFinite(n) ? n : undefined;
+}
+
+export function parseFilters(query: Record<string, unknown>): ListingFilters {
+  // Prefer `maxRent`; accept `budget` as alias from the brief ±$100 UI.
   const maxRent =
-    maxRentRaw !== undefined && String(maxRentRaw).length > 0
-      ? Number(maxRentRaw)
-      : undefined;
-  const minBeds =
-    minBedsRaw !== undefined && String(minBedsRaw).length > 0
-      ? Number(minBedsRaw)
-      : undefined;
+    parseNumberParam(query.maxRent) ?? parseNumberParam(query.budget);
+  const minBeds = parseNumberParam(query.minBeds);
+  const minParkingRaw = parseNumberParam(query.minParking);
+  const minParking =
+    minParkingRaw === 1 || minParkingRaw === 2 ? minParkingRaw : undefined;
 
   let suburbs: string[] | undefined;
+  const suburbsRaw = query.suburbs;
   if (typeof suburbsRaw === "string" && suburbsRaw.trim()) {
     suburbs = suburbsRaw.split(",").map((s) => s.trim()).filter(Boolean);
   }
 
+  const propertyTypeRaw = query.propertyType;
   const propertyType =
     typeof propertyTypeRaw === "string" && propertyTypeRaw.trim()
       ? (propertyTypeRaw.trim() as PropertyType)
       : "";
 
   return {
-    maxRent: Number.isFinite(maxRent) ? maxRent : undefined,
-    minBeds: Number.isFinite(minBeds) ? minBeds : undefined,
+    maxRent,
+    minBeds,
     suburbs,
     propertyType,
+    minParking,
+    visitorParking: parseBoolFlag(query.visitorParking),
+    furnished: parseBoolFlag(query.furnished),
   };
 }
 
 export function listSuburbs(listings: Listing[]): string[] {
-  return [...new Set(listings.map((l) => l.suburb))].sort((a, b) =>
+  const fromListings = listings.map((l) => l.suburb);
+  return [...new Set([...BRISBANE_SUBURBS, ...fromListings])].sort((a, b) =>
     a.localeCompare(b),
   );
 }

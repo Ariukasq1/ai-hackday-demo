@@ -3,7 +3,9 @@ import {
   asNumber,
   extractJsonBlobs,
   fetchHtml,
+  guessFurnished,
   guessPropertyType,
+  guessVisitorParking,
 } from "./fetchHelpers.js";
 import { isDomainDetailUrl } from "./listingUrls.js";
 
@@ -117,6 +119,13 @@ function walkCollectListings(node: unknown, out: Listing[], seen: Set<string>) {
         (typeof obj.displayAddress === "string" && obj.displayAddress) ||
         undefined;
 
+      const featureText =
+        typeof obj.features === "string"
+          ? obj.features
+          : Array.isArray(obj.features)
+            ? obj.features.map(String).join(" ")
+            : undefined;
+
       out.push({
         id,
         title,
@@ -127,6 +136,8 @@ function walkCollectListings(node: unknown, out: Listing[], seen: Set<string>) {
         bedrooms: beds ?? 1,
         bathrooms: baths,
         parking,
+        visitorParking: guessVisitorParking(title, featureText, street),
+        furnished: guessFurnished(title, featureText, street),
         propertyType: guessPropertyType(
           typeof obj.propertyType === "string"
             ? obj.propertyType

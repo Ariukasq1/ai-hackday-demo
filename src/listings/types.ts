@@ -12,6 +12,10 @@ export interface Listing {
   bedrooms: number;
   bathrooms: number;
   parking: number;
+  /** Building/complex has visitor parking */
+  visitorParking: boolean;
+  /** Fully or partly furnished */
+  furnished: boolean;
   propertyType: PropertyType;
   /** Direct listing detail URL (Domain / realestate / etc.) — not a suburb search page */
   url: string;
@@ -22,10 +26,17 @@ export interface Listing {
 }
 
 export interface ListingFilters {
+  /** Inclusive weekly rent upper bound */
   maxRent?: number;
   minBeds?: number;
   suburbs?: string[];
   propertyType?: PropertyType | "";
+  /** Minimum dedicated parking spaces (1 or 2) */
+  minParking?: number;
+  /** Require visitor parking */
+  visitorParking?: boolean;
+  /** Only furnished / partly furnished */
+  furnished?: boolean;
 }
 
 export interface RankedListing extends Listing {

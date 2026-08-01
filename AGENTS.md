@@ -4,7 +4,7 @@ Rules for AI agents working on this repo. Follow these so we catch real bugs, no
 
 ## Product
 
-RentLens filters Brisbane rentals and ranks “today’s best deals” by value (`$/bed` internally). The UI shows **weekly rent only** (no `$/bed` in the card price line).
+RentLens filters Brisbane rentals and ranks “today’s best deals” with a **0–100 deal score** (value vs median `$/bed`, freshness, amenities, availability). The UI shows **weekly rent only** (no `$/bed` in the card price line).
 
 ## Hard rules (fail the change if violated)
 

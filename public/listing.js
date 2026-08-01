@@ -49,6 +49,8 @@ async function load() {
         <div><dt>Bedrooms</dt><dd></dd></div>
         <div><dt>Bathrooms</dt><dd></dd></div>
         <div><dt>Parking</dt><dd></dd></div>
+        <div><dt>Visitor parking</dt><dd></dd></div>
+        <div><dt>Furnished</dt><dd></dd></div>
         <div><dt>Type</dt><dd></dd></div>
         <div><dt>Available</dt><dd></dd></div>
         <div><dt>Listed</dt><dd></dd></div>
@@ -76,6 +78,8 @@ async function load() {
       formatBeds(listing.bedrooms),
       `${listing.bathrooms} bath`,
       listing.parking ? `${listing.parking} car` : "no parking",
+      ...(listing.visitorParking ? ["visitor parking"] : []),
+      listing.furnished ? "furnished" : "unfurnished",
       listing.propertyType,
       listing.source || "seed",
     ]) {
@@ -97,10 +101,12 @@ async function load() {
       formatBeds(listing.bedrooms),
       String(listing.bathrooms),
       listing.parking ? String(listing.parking) : "None",
+      listing.visitorParking ? "Yes" : "No",
+      listing.furnished ? "Yes" : "No",
       listing.propertyType,
       formatDate(listing.availableFrom),
       formatDate(listing.listedAt),
-      listing.dealScore != null ? String(listing.dealScore) : "—",
+      listing.dealScore != null ? String(Math.round(listing.dealScore)) : "—",
     ];
     dds.forEach((dd, i) => {
       dd.textContent = values[i] ?? "—";

@@ -12,8 +12,10 @@
     "propertyType": "apartment",
     "url": "https://www.domain.com.au/unit-1-10-thomas-street-west-end-qld-4101-17648083",
     "availableFrom": "2026-08-01",
-    "listedAt": "2026-07-28T09:00:00.000Z",
-    "source": "seed"
+    "listedAt": "2026-08-01T02:57:02.823Z",
+    "source": "seed",
+    "furnished": true,
+    "visitorParking": true
   },
   {
     "id": "seed-002",
@@ -28,8 +30,10 @@
     "propertyType": "apartment",
     "url": "https://www.domain.com.au/unit-2207-45-duncan-street-west-end-qld-4101-17944674",
     "availableFrom": "2026-01-26",
-    "listedAt": "2026-07-20T11:30:00.000Z",
-    "source": "seed"
+    "listedAt": "2026-07-31T21:57:02.823Z",
+    "source": "seed",
+    "furnished": false,
+    "visitorParking": true
   },
   {
     "id": "seed-003",
@@ -44,8 +48,10 @@
     "propertyType": "apartment",
     "url": "https://www.domain.com.au/u72-260-vulture-street-south-brisbane-qld-4101-17628198",
     "availableFrom": "2025-07-21",
-    "listedAt": "2026-07-30T08:00:00.000Z",
-    "source": "seed"
+    "listedAt": "2026-07-31T16:57:02.823Z",
+    "source": "seed",
+    "furnished": false,
+    "visitorParking": true
   },
   {
     "id": "seed-004",
@@ -60,8 +66,10 @@
     "propertyType": "apartment",
     "url": "https://www.homely.com.au/homes/1-227-vulture-street-south-brisbane-qld-4101/13312900",
     "availableFrom": "2026-07-25",
-    "listedAt": "2026-07-14T01:00:00.000Z",
-    "source": "seed"
+    "listedAt": "2026-07-31T11:57:02.823Z",
+    "source": "seed",
+    "furnished": true,
+    "visitorParking": false
   },
   {
     "id": "seed-005",
@@ -76,24 +84,28 @@
     "propertyType": "apartment",
     "url": "https://www.domain.com.au/15-65-berwick-street-fortitude-valley-qld-4006-17584546",
     "availableFrom": "2026-08-01",
-    "listedAt": "2026-07-21T14:00:00.000Z",
-    "source": "seed"
+    "listedAt": "2026-07-31T06:57:02.823Z",
+    "source": "seed",
+    "furnished": true,
+    "visitorParking": false
   },
   {
     "id": "seed-006",
     "title": "City-view 2-bed on Wickham St",
-    "address": "06/275 Wickham Street",
+    "address": "10/275 Wickham Street",
     "suburb": "Fortitude Valley",
     "postcode": "4006",
-    "rentWeekly": 780,
+    "rentWeekly": 750,
     "bedrooms": 2,
     "bathrooms": 2,
     "parking": 1,
     "propertyType": "apartment",
-    "url": "https://www.domain.com.au/06-275-wickham-street-fortitude-valley-qld-4006-16341609",
+    "url": "https://www.domain.com.au/10-275-wickham-street-fortitude-valley-qld-4006-16341609",
     "availableFrom": "2025-07-07",
-    "listedAt": "2026-07-25T03:20:00.000Z",
-    "source": "seed"
+    "listedAt": "2026-07-31T01:57:02.823Z",
+    "source": "seed",
+    "furnished": false,
+    "visitorParking": true
   },
   {
     "id": "seed-007",
@@ -108,8 +120,10 @@
     "propertyType": "apartment",
     "url": "https://www.domain.com.au/13-275-wickham-street-fortitude-valley-qld-4006-14488650",
     "availableFrom": "2025-10-17",
-    "listedAt": "2026-07-27T10:00:00.000Z",
-    "source": "seed"
+    "listedAt": "2026-07-30T20:57:02.823Z",
+    "source": "seed",
+    "furnished": false,
+    "visitorParking": true
   },
   {
     "id": "seed-008",
@@ -124,8 +138,10 @@
     "propertyType": "apartment",
     "url": "https://www.domain.com.au/5-326-given-terrace-paddington-qld-4064-17653901",
     "availableFrom": "2026-08-01",
-    "listedAt": "2026-07-31T16:45:00.000Z",
-    "source": "seed"
+    "listedAt": "2026-07-30T15:57:02.823Z",
+    "source": "seed",
+    "furnished": false,
+    "visitorParking": false
   },
   {
     "id": "seed-009",
@@ -140,8 +156,10 @@
     "propertyType": "apartment",
     "url": "https://www.domain.com.au/310-8-dickens-spring-hill-qld-4000-17566409",
     "availableFrom": "2026-08-07",
-    "listedAt": "2026-07-30T12:00:00.000Z",
-    "source": "seed"
+    "listedAt": "2026-07-30T10:57:02.823Z",
+    "source": "seed",
+    "furnished": true,
+    "visitorParking": true
   },
   {
     "id": "seed-011",
@@ -156,7 +174,9 @@
     "propertyType": "apartment",
     "url": "https://www.domain.com.au/1611-45-duncan-street-west-end-qld-4101-16012409",
     "availableFrom": "2026-08-01",
-    "listedAt": "2026-07-29T09:15:00.000Z",
-    "source": "seed"
+    "listedAt": "2026-07-30T05:57:02.823Z",
+    "source": "seed",
+    "furnished": true,
+    "visitorParking": true
   }
 ]

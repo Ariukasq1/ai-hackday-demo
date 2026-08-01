@@ -1,5 +1,6 @@
 import express, { type Request, type Response } from "express";
 import path from "node:path";
+import { paginate, parsePageParams } from "./listings/paginate.js";
 import { rankDeals } from "./listings/rank.js";
 import { refreshAllListings } from "./listings/refresh.js";
 import {
@@ -9,6 +10,7 @@ import {
   readListings,
   readMeta,
 } from "./listings/store.js";
+import { INNER_BRISBANE_SUBURBS } from "./listings/suburbs.js";
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -27,6 +29,7 @@ app.get("/api/meta", async (_req: Request, res: Response) => {
       brand: "RentLens",
       city: "Brisbane",
       suburbs: listSuburbs(listings),
+      innerSuburbs: [...INNER_BRISBANE_SUBURBS],
       propertyTypes: [
         "apartment",
         "house",
@@ -66,7 +69,8 @@ app.get("/api/listings/:id", async (req: Request, res: Response) => {
       res.status(404).json({ error: "Listing not found" });
       return;
     }
-    const [ranked] = rankDeals([listing]);
+    // Score against the full set so detail matches the deals list.
+    const ranked = rankDeals(listings).find((item) => item.id === listing.id);
     res.json({ listing: ranked ?? listing });
   } catch (err) {
     res.status(500).json({
@@ -77,13 +81,21 @@ app.get("/api/listings/:id", async (req: Request, res: Response) => {
 
 app.get("/api/deals/today", async (req: Request, res: Response) => {
   try {
-    const filters = parseFilters(req.query as Record<string, unknown>);
+    const query = req.query as Record<string, unknown>;
+    const filters = parseFilters(query);
+    const pageParams = parsePageParams(query);
     const filtered = filterListings(await readListings(), filters);
-    const deals = rankDeals(filtered);
+    const ranked = rankDeals(filtered);
+    const page = paginate(ranked, pageParams);
     res.json({
-      count: deals.length,
+      count: page.total,
+      page: page.page,
+      pageSize: page.pageSize,
+      totalPages: page.totalPages,
+      hasPrev: page.hasPrev,
+      hasNext: page.hasNext,
       generatedAt: new Date().toISOString(),
-      deals,
+      deals: page.items,
     });
   } catch (err) {
     res.status(500).json({

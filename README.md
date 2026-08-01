@@ -1,6 +1,6 @@
 # RentLens (ai-hackday-demo)
 
-Brisbane rental deal finder: filter by max rent, bedrooms, suburb, and property type, then rank **today’s best-value** listings by $/bed.
+Brisbane rental deal finder: filter by max rent, bedrooms, suburb, and property type, then rank **today’s best-value** listings.
 
 Built with Express + TypeScript. Deployable on an Azure VM (EC2-style).
 
@@ -24,8 +24,8 @@ Agent rules / bug-catching checklist: [AGENTS.md](AGENTS.md)
 |--------|------|--------|
 | GET | `/health` | Health check |
 | GET | `/api/meta` | Suburbs + counts |
-| GET | `/api/listings` | Filtered listings (`maxRent`, `minBeds`, `suburbs`, `propertyType`) |
-| GET | `/api/deals/today` | Same filters, ranked with `dealScore` + `whyDeal` |
+| GET | `/api/listings` | Filtered listings (`maxRent`, `minBeds`, `suburbs`, `propertyType`, `minParking`, `visitorParking`, `furnished`) |
+| GET | `/api/deals/today` | Same filters + `page` / `pageSize` (default 5), ranked deals |
 | POST | `/api/refresh` | Best-effort **Domain + realestate.com.au** refresh; keeps cache on failure |
 
 ### Data sources

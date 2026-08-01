@@ -139,6 +139,57 @@ main {
   font-weight: 500;
 }
 
+.extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1rem;
+  align-items: end;
+}
+
+.parking-options {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.parking-options legend {
+  padding: 0;
+  margin-bottom: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.check-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.1rem;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+}
+
+.furnished-check {
+  padding-bottom: 0.15rem;
+}
+
+.check input {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--accent-deep);
+  cursor: pointer;
+}
+
 .rent-row {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -166,39 +217,190 @@ input[type="range"] {
 
 .suburbs legend {
   padding: 0;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.65rem;
   font-size: 0.9rem;
   font-weight: 600;
+  color: var(--muted);
+}
+
+.suburb-count {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.suburbs-toolbar {
+  display: grid;
+  gap: 0.55rem;
+  margin-bottom: 0.65rem;
+}
+
+@media (min-width: 640px) {
+  .suburbs-toolbar {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+}
+
+.suburb-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+  justify-content: flex-start;
+}
+
+.btn-text {
+  border: 0;
+  background: transparent;
+  color: var(--lagoon);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.25rem 0.45rem;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.btn-text:hover {
+  background: color-mix(in srgb, var(--lagoon-soft) 35%, white);
+}
+
+.suburb-search-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.suburb-search-field {
+  display: block;
+  margin: 0;
+}
+
+.suburb-search-field input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.7rem 0.85rem;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+}
+
+.suburb-search-field input:focus {
+  outline: 2px solid color-mix(in srgb, var(--lagoon) 45%, white);
+  outline-offset: 1px;
+}
+
+.suburb-suggestions {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 0.3rem);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--ink) 12%, transparent);
+  max-height: 14rem;
+  overflow-y: auto;
+}
+
+.suburb-suggestions[hidden] {
+  display: none;
+}
+
+.suburb-suggestions li {
+  margin: 0;
+}
+
+.suburb-suggestions button {
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  cursor: pointer;
+}
+
+.suburb-suggestions button:hover,
+.suburb-suggestions button[aria-selected="true"] {
+  background: color-mix(in srgb, var(--lagoon-soft) 40%, white);
+  color: var(--lagoon);
+}
+
+.suburb-suggestions .suburb-suggestion-empty {
+  padding: 0.55rem 0.7rem;
+  font-size: 0.88rem;
+  font-weight: 500;
   color: var(--muted);
 }
 
 .suburb-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.45rem;
+  padding: 0.15rem 0.1rem 0.25rem;
 }
 
 .suburb-list label {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.45rem 0.7rem;
+  padding: 0.5rem 0.85rem;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: #fff;
   font-size: 0.9rem;
-  font-weight: 500;
+  font-weight: 600;
+  color: var(--muted);
   cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+  user-select: none;
+}
+
+.suburb-list label:hover {
+  border-color: color-mix(in srgb, var(--lagoon) 40%, var(--line));
+  color: var(--ink);
 }
 
 .suburb-list label:has(input:checked) {
   border-color: var(--lagoon);
   background: color-mix(in srgb, var(--lagoon-soft) 45%, white);
+  color: var(--ink);
+}
+
+.suburb-list label:has(input:focus-visible) {
+  outline: 2px solid var(--lagoon);
+  outline-offset: 2px;
 }
 
 .suburb-list input {
-  accent-color: var(--lagoon);
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .actions {
@@ -317,6 +519,31 @@ input[type="range"] {
 .deal-list {
   display: grid;
   gap: 0.9rem;
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.page-btn {
+  min-width: 7.5rem;
+}
+
+.page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.page-status {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--muted);
 }
 
 .deal {
@@ -450,7 +677,13 @@ input[type="range"] {
   margin: 0 auto;
   padding: 0 1.25rem 2.5rem;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.footer p {
+  margin: 0;
+  max-width: 42rem;
 }
 
 .detail-page {

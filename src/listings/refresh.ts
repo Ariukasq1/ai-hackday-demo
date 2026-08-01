@@ -53,6 +53,9 @@ function mergeListings(
         url: listing.url,
         source: listing.source,
         listedAt: listing.listedAt,
+        // Keep known furnished/visitor flags if refresh couldn't detect them.
+        furnished: listing.furnished || previous.furnished,
+        visitorParking: listing.visitorParking || previous.visitorParking,
       };
       byId.delete(previous.id);
       byId.set(merged.id, merged);

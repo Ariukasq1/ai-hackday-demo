@@ -64,9 +64,73 @@
           </label>
         </div>
 
+        <div class="extras" role="group" aria-label="Extra filters">
+          <fieldset class="parking-options">
+            <legend>Parking</legend>
+            <div class="check-row">
+              <label class="check">
+                <input type="checkbox" id="parking1" value="1" />
+                <span>1+ space</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" id="parking2" value="2" />
+                <span>2+ spaces</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" id="visitorParking" />
+                <span>Visitor parking</span>
+              </label>
+            </div>
+          </fieldset>
+          <label class="check furnished-check">
+            <input type="checkbox" id="furnished" />
+            <span>Furnished</span>
+          </label>
+        </div>
+
         <fieldset class="suburbs">
-          <legend>Suburbs</legend>
-          <div id="suburbList" class="suburb-list"></div>
+          <legend>
+            Suburbs <span id="suburbCount" class="suburb-count"></span>
+          </legend>
+          <div class="suburbs-toolbar">
+            <div class="suburb-search-wrap">
+              <label class="suburb-search-field" for="suburbSearch">
+                <span class="visually-hidden">Search suburbs</span>
+                <input
+                  id="suburbSearch"
+                  type="search"
+                  placeholder="Search suburbs…"
+                  autocomplete="off"
+                  role="combobox"
+                  aria-autocomplete="list"
+                  aria-expanded="false"
+                  aria-controls="suburbSuggestions"
+                  aria-haspopup="listbox"
+                />
+              </label>
+              <ul
+                id="suburbSuggestions"
+                class="suburb-suggestions"
+                role="listbox"
+                hidden
+              ></ul>
+            </div>
+            <div class="suburb-tools">
+              <button type="button" id="suburbInner" class="btn-text">
+                Inner
+              </button>
+              <button type="button" id="suburbAll" class="btn-text">All</button>
+              <button type="button" id="suburbClear" class="btn-text">
+                Clear
+              </button>
+            </div>
+          </div>
+          <div
+            id="suburbList"
+            class="suburb-list"
+            role="group"
+            aria-label="Suburb filters"
+          ></div>
         </fieldset>
 
         <div class="actions">
@@ -89,13 +153,24 @@
           </div>
         </div>
         <div id="dealList" class="deal-list"></div>
+        <nav id="pagination" class="pagination" aria-label="Deals pages" hidden>
+          <button type="button" id="pagePrev" class="btn ghost page-btn">
+            Previous
+          </button>
+          <p id="pageStatus" class="page-status" aria-live="polite"></p>
+          <button type="button" id="pageNext" class="btn ghost page-btn">
+            Next
+          </button>
+        </nav>
       </section>
     </main>
 
     <footer class="footer">
       <p>
-        Personal hackday tool. Seed data ships for a reliable demo; Domain +
-        realestate.com.au refresh is best-effort and may keep the cache.
+        RentLens ranks Brisbane rentals by value, freshness, parking, and
+        availability — so you can shortlist faster. Seed listings keep the demo
+        steady; Domain and realestate.com.au refresh is best-effort and may keep
+        the cache when portals block scrapes.
       </p>
     </footer>
 

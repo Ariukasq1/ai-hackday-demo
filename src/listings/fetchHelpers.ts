@@ -19,6 +19,23 @@ export function guessPropertyType(raw: string | undefined): PropertyType {
   return "apartment";
 }
 
+/** True for furnished / partly furnished; false for unfurnished or unknown. */
+export function guessFurnished(...texts: Array<string | undefined>): boolean {
+  const blob = texts.filter(Boolean).join(" ").toLowerCase();
+  if (!blob) return false;
+  if (/\bunfurnished\b/.test(blob)) return false;
+  return /\b(partly\s+)?furnished\b/.test(blob);
+}
+
+/** True when listing mentions visitor parking / visitor car spaces. */
+export function guessVisitorParking(
+  ...texts: Array<string | undefined>
+): boolean {
+  const blob = texts.filter(Boolean).join(" ").toLowerCase();
+  if (!blob) return false;
+  return /\bvisitor\s+(parking|car|bay|bays|space|spaces)\b/.test(blob);
+}
+
 export function extractJsonBlobs(html: string): unknown[] {
   const blobs: unknown[] = [];
 
