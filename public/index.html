@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RentLens — Brisbane rent deals</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+
+    <header class="hero">
+      <p class="eyebrow">Brisbane · rentals</p>
+      <h1 class="brand">RentLens</h1>
+      <p class="tagline">
+        Filter the noise. See today’s best-value places before they vanish.
+      </p>
+    </header>
+
+    <main>
+      <section class="filters" aria-label="Filters">
+        <div class="filter-grid">
+          <label class="field">
+            <span>Max $/week</span>
+            <div class="rent-row">
+              <input
+                id="maxRent"
+                type="range"
+                min="300"
+                max="1200"
+                step="10"
+                value="850"
+              />
+              <output id="maxRentOut" for="maxRent">$850</output>
+            </div>
+          </label>
+
+          <label class="field">
+            <span>Min bedrooms</span>
+            <select id="minBeds">
+              <option value="0">Studio+</option>
+              <option value="1" selected>1+</option>
+              <option value="2">2+</option>
+              <option value="3">3+</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Property type</span>
+            <select id="propertyType">
+              <option value="">Any</option>
+              <option value="apartment">Apartment</option>
+              <option value="unit">Unit</option>
+              <option value="studio">Studio</option>
+              <option value="townhouse">Townhouse</option>
+              <option value="house">House</option>
+            </select>
+          </label>
+        </div>
+
+        <fieldset class="suburbs">
+          <legend>Suburbs</legend>
+          <div id="suburbList" class="suburb-list"></div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="button" id="applyBtn" class="btn primary">
+            Show deals
+          </button>
+          <button type="button" id="refreshBtn" class="btn ghost">
+            Refresh listings
+          </button>
+          <p id="status" class="status" role="status"></p>
+        </div>
+      </section>
+
+      <section class="deals" aria-labelledby="dealsHeading">
+        <div class="deals-head">
+          <h2 id="dealsHeading">Today’s best deals</h2>
+          <div class="deals-meta-wrap">
+            <p id="dealsMeta" class="deals-meta"></p>
+            <p id="lastRefreshed" class="last-refreshed"></p>
+          </div>
+        </div>
+        <div id="dealList" class="deal-list"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Personal hackday tool. Seed data ships for a reliable demo; Domain +
+        realestate.com.au refresh is best-effort and may keep the cache.
+      </p>
+    </footer>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

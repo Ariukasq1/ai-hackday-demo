@@ -1,91 +1,86 @@
-# ai-hackday-demo
+# RentLens (ai-hackday-demo)
 
-Express + TypeScript API. Deployable on a Microsoft Azure Virtual Machine (same pattern as AWS EC2).
+Brisbane rental deal finder: filter by max rent, bedrooms, suburb, and property type, then rank **today’s best-value** listings by $/bed.
+
+Built with Express + TypeScript. Deployable on an Azure VM (EC2-style).
 
 ## Local
 
 ```bash
 npm install
+cp .env.example .env   # optional
+npm test               # must be green
+npm run build
 npm run dev
 ```
 
-## Azure VM deploy (EC2-style)
+Open http://localhost:3000
 
-### 1. Create the VM
+Agent rules / bug-catching checklist: [AGENTS.md](AGENTS.md)
 
-1. Azure Portal → **Create a resource** → **Virtual machine**
-2. Image: **Ubuntu Server 22.04/24.04 LTS**
-3. Size: e.g. `Standard_B1s` / `B2s`
-4. Auth: SSH public key (user often `azureuser`)
-5. Optional: paste `deploy/cloud-init.yaml` into **Advanced → Custom data**
-6. Create the VM
+### API
 
-### 2. Open ports (NSG ≈ EC2 Security Group)
+| Method | Path | Notes |
+|--------|------|--------|
+| GET | `/health` | Health check |
+| GET | `/api/meta` | Suburbs + counts |
+| GET | `/api/listings` | Filtered listings (`maxRent`, `minBeds`, `suburbs`, `propertyType`) |
+| GET | `/api/deals/today` | Same filters, ranked with `dealScore` + `whyDeal` |
+| POST | `/api/refresh` | Best-effort **Domain + realestate.com.au** refresh; keeps cache on failure |
 
-Inbound rules on the Network Security Group:
+### Data sources
 
-| Priority | Name   | Port | Protocol | Source |
-|----------|--------|------|----------|--------|
-| 1000     | SSH    | 22   | TCP      | Your IP |
-| 1010     | HTTP   | 80   | TCP      | Any    |
-| 1020     | HTTPS  | 443  | TCP      | Any (optional) |
+- **Seed cache** in `data/listings.json` — reliable for demos offline
+- **Refresh** tries Domain.com.au and realestate.com.au in parallel
+- Both sites may return **403** (bot protection). On failure the UI keeps the cache and shows why
+- Optional env: `DOMAIN_SEARCH_URL`, `REA_SEARCH_URL`
 
-App listens on `3000` behind nginx — do **not** expose 3000 publicly.
+## Azure VM deploy
 
-### 3. First-time setup on the VM
+### Ports (NSG)
+
+| Port | Why |
+|------|-----|
+| 22 | SSH |
+| 80 | HTTP via nginx → app `:3000` |
+
+Do not expose `3000` publicly.
+
+### First-time setup
 
 ```bash
-ssh azureuser@<VM_PUBLIC_IP>
-
-# clone your repo, then:
-cd ai-hackday-demo
+ssh -i <key.pem> azureuser@<VM_PUBLIC_IP>
+git clone https://github.com/Ariukasq1/ai-hackday-demo.git ~/ai-hackday-demo
+cd ~/ai-hackday-demo
 bash deploy/setup-azure-vm.sh
 ```
 
-Or with clone in one step:
+### Redeploy
 
 ```bash
-REPO_URL=https://github.com/<you>/ai-hackday-demo.git bash -c '
-  git clone "$REPO_URL" ~/ai-hackday-demo &&
-  bash ~/ai-hackday-demo/deploy/setup-azure-vm.sh
-'
-```
-
-This installs Node 22, nginx, PM2, builds the app, and starts it.
-
-### 4. Redeploy updates
-
-```bash
-ssh azureuser@<VM_PUBLIC_IP>
 cd ~/ai-hackday-demo
 bash deploy/deploy.sh
 ```
 
-### 5. Verify
+### Verify
 
 ```bash
 curl http://<VM_PUBLIC_IP>/health
-# {"status":"healthy"}
+# open http://<VM_PUBLIC_IP>/ in a browser
 ```
 
 ## Layout
 
 ```
-deploy/
-  setup-azure-vm.sh   # first boot / bootstrap
-  deploy.sh           # pull + build + pm2 reload
-  nginx.conf          # reverse proxy → :3000
-  cloud-init.yaml     # Azure custom data (optional)
-  ai-hackday-demo.service  # systemd alternative to PM2
-ecosystem.config.cjs  # PM2 process config
+data/listings.json          # listing cache (seeded)
+public/                     # RentLens UI
+src/listings/               # store, rank, Domain + REA refresh
+deploy/                     # Azure VM scripts + nginx
+ecosystem.config.cjs        # PM2
 ```
 
-## PM2 vs systemd
+## Demo tip
 
-Default scripts use **PM2**. To use systemd instead:
+See [DEMO.md](DEMO.md) for the live URL, pitch script, and Azure redeploy commands.
 
-```bash
-sudo cp deploy/ai-hackday-demo.service /etc/systemd/system/
-sudo systemctl daemon-reload
-sudo systemctl enable --now ai-hackday-demo
-```
+Set max ~$850, min 1–2 bed, pick West End / South Brisbane / Fortitude Valley — top cards show the best deals. Tap a card to open the external listing.

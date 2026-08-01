@@ -1,11 +1,13 @@
 {
   "name": "ai-hackday-demo",
   "version": "1.0.0",
-  "description": "Small Express + TypeScript demo for AI hackday",
+  "description": "RentLens — Brisbane rental deal finder",
+  "type": "module",
   "main": "dist/index.js",
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
+    "test": "tsx --test test/**/*.test.ts",
     "start": "node dist/index.js",
     "start:pm2": "pm2 start ecosystem.config.cjs",
     "reload:pm2": "pm2 reload ecosystem.config.cjs --update-env"
